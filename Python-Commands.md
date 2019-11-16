@@ -32,6 +32,9 @@ df %>% filter(name == "Dave")
 
 # Show scores for Dave and Bill
 df %>% filter(name %in% c("Dave", "Bill"))
+
+# Show all names that contain an "a" or "i"
+df %>% filter(name %>% str_detect("a|i"))
 ```
 ### Python version
 ```
@@ -40,6 +43,9 @@ df[df['name'] == 'Dave']
 
 # Show scores for Dave and Bill
 df[df['name'].isin(["Dave", "Bill"])]
+
+# Show all names that contain an "a" or "i"
+df[df['name'].str.contains('a|i')]
 ```
 
 ## Mutate values in a data frame
