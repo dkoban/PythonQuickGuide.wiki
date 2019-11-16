@@ -78,3 +78,24 @@ df %>% group_by(age) %>%
 # Summarize scoring by age
 df.groupby('age')['pushup', 'situp', 'run', 'total'].mean()
 ```
+
+## Write a `dpylr` sequence
+
+### R version
+```
+# Summarize scoring by age
+df %>% 
+  filter(pushup >= 70) %>%
+  group_by(age) %>%
+  summarise(avg_run = run %>% mean()) %>%
+  arrange(desc(age))
+```
+### Python version
+```
+# Summarize scoring by age
+(df.query('pushup >= 70')
+    .groupby('age')[['run']]
+    .mean()
+    .rename(columns={'run':'avg_run'})
+    .sort_values('avg_run', ascending = True))
+```
