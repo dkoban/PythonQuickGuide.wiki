@@ -23,7 +23,7 @@ data = {'name': ['Alex', 'Bill', 'Chuck', 'Dave', 'Eli'],
 df = pd.DataFrame(data) 
 ```
 
-## Access the data frame elements
+## Filter a data frame
 
 ### R version
 ```
